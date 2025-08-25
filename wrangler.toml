@@ -1,0 +1,11 @@
+name = "wol-relay"
+main = "src/index.js"
+compatibility_date = "2025-08-15"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v0.0.1"
+new_sqlite_classes = ["Counter"]

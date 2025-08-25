@@ -15,6 +15,12 @@ Open `Arduino IDE`, edit the constants and flash `esp8266-wake-on-lan-relay.ino`
 
 ### Server Side
 
+#### Deploy on CloudFlare Workers
+
+<p><a href="https://deploy.workers.cloudflare.com/?url=https://github.com/WoLeo-Z/esp8266-wake-on-lan-relay" target="_blank" rel="noopener"><img src="https://deploy.workers.cloudflare.com/button" alt="Deploy to Cloudflare"></a></p>
+
+#### Deploy on server
+
 Install `nodejs` on your server.
 
 Download `server.js` and save it to `/opt/esp8266-wake-on-lan-relay/server.js`
