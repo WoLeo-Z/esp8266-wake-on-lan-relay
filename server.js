@@ -16,6 +16,10 @@ const server = http.createServer((req, res) => {
     count = count + 1;
     res.statusCode = 200;
     res.end("ok, " + count.toString());
+  } else if (pathname === "/reset") {
+    count = 0;
+    res.statusCode = 200;
+    res.end("ok, " + count.toString());
   } else {
     res.statusCode = 404;
     res.end("Not Found");

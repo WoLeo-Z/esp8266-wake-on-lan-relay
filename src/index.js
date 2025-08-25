@@ -11,6 +11,8 @@ export default {
       return await obj.fetch("http://dummy/count");
     } else if (pathname === "/trigger") {
       return await obj.fetch("http://dummy/trigger");
+    } else if (pathname === "/reset") {
+      return await obj.fetch("http://dummy/reset");
     } else {
       return new Response("Not Found", { status: 404 });
     }
@@ -41,6 +43,13 @@ export class Counter {
       });
     } else if (pathname === "/trigger") {
       this.count += 1;
+      // Save to Durable Object
+      await this.state.storage.put("count", this.count);
+      return new Response("ok, " + this.count.toString(), {
+        headers: { "Content-Type": "text/plain" },
+      });
+    } else if (pathname === "/reset") {
+      this.count = 0;
       // Save to Durable Object
       await this.state.storage.put("count", this.count);
       return new Response("ok, " + this.count.toString(), {
